@@ -1,4 +1,4 @@
-# Evaluator\_Raw\_Data
+# Piano_Performance_Evaluation_Datasetv2
 
 피아노 연주 **평가자 원본 데이터(raw)** 저장소.
 여러 평가자로부터 수집한 **엑셀(.xlsx)** 원본을 그대로 보존합니다. 각 시트에는 동일 레이아웃의 정성 평가(드롭다운 선택)가 포함되어 있으며, **숫자 점수로 변환되지 않은 문자열 값**이 담겨 있습니다.
@@ -15,7 +15,7 @@
 ### 디렉터리 예시
 
 ```
-Evaluator_Raw_Data/
+Piano_Performance_Evaluation_Datasetv2/
 ├─ Evaluator_Raw_Data/
 │  ├─ 데이터 라벨링_remain_김진희.xlsx
 │  ├─ 데이터 라벨링_remain_박재오.xlsx

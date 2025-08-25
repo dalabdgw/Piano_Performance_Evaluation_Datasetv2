@@ -122,3 +122,11 @@ Piano_Performance_Evaluation_Datasetv2/
 | part0 | 소리의 질이 좋은지  |  Medium  | 레가토가 잘 되는지? |   Legato  |
 | part0 | 톤이 잘 정리 됐는지 | Moderate |             |           |
 | part0 | 소리가 아름다운지   |   Plain  |             |           |
+
+
+---
+
+## 🔧 점수 변환 도구 (Score Conversion)
+
+원본 평가값(문자열)을 정수 점수로 변환하는 매크로/설정은 **[`Score_Conversion/`](./Score_Conversion/)** 폴더를 참고하세요.
+

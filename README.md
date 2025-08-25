@@ -28,7 +28,7 @@ Piano_Performance_Evaluation_Datasetv2/
 ## 데이터 형태 (Data Layout)
 
 * 파일 형식: Microsoft Excel (.xlsx)
-* 시트 수: 파일마다 다름(보통 5개 내외)
+* 시트 수: 곡 5개(bach, beethoven, chopin, chopin_prelude, mozart)
 * 헤더 위치: `C2` (열 제목)
 * 데이터 시작: `C3`
 * 파트 표기: `평가항목` 열에 `part0, part1, …`
@@ -67,7 +67,7 @@ Piano_Performance_Evaluation_Datasetv2/
 
 ## 평가요소 & 라벨 값 (Taxonomy)
 
-> 표기·철자는 **원본 그대로** 보존합니다(예: `Patially Legato`, `Uncorrect` 등 표기 포함).
+> 표기·철자는 **원본 그대로** 표시(예: `Patially Legato`, `Uncorrect` 등 표기 포함).
 
 | 항목                | 서브 | 가능한 값(원문 유지)                                                           |
 | ----------------- | -: | ---------------------------------------------------------------------- |

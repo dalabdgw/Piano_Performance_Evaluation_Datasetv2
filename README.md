@@ -15,11 +15,22 @@
 ### 디렉터리 예시
 
 ```
+### 디렉터리 예시
+
+```
 Piano_Performance_Evaluation_Datasetv2/
 ├─ Evaluator_Raw_Data/
 │  ├─ 데이터 라벨링_remain_김진희.xlsx
 │  ├─ 데이터 라벨링_remain_박재오.xlsx
 │  └─ 데이터 라벨링_remain_{연주자명}.xlsx
+├─ Score_Conversion/
+│  ├─ README.md
+│  ├─ vba/
+│  │  ├─ Convert_SelectedRange_STRICT.bas
+│  │  └─ CheckFieldsByFill.bas
+│  └─ config/
+│     ├─ Mapping.xlsx
+│     └─ QuestionMap.xlsx
 └─ README.md
 ```
 

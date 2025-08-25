@@ -12,10 +12,6 @@
   * 파일명 패턴: `데이터 라벨링_remain_{연주자명}.xlsx`
   * 예: `데이터 라벨링_remain_김진희.xlsx`, `데이터 라벨링_remain_박재오.xlsx`, …
 
-### 디렉터리 예시
-
-```
-### 디렉터리 예시
 
 ```
 Piano_Performance_Evaluation_Datasetv2/
@@ -34,7 +30,6 @@ Piano_Performance_Evaluation_Datasetv2/
 └─ README.md
 ```
 
----
 
 ## 데이터 형태 (Data Layout)
 

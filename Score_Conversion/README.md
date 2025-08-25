@@ -13,12 +13,14 @@
 Score_Conversion/
 ├─ README.md
 ├─ vba/
-│  └─ Convert_SelectedRange_STRICT.bas     # 매크로 모듈(.bas)
+│  ├─ Convert_SelectedRange_STRICT.bas     # 점수 변환 매크로
+│  └─ CheckFieldsByFill.bas                # 데이터 사전 점검(검증) 매크로
 ├─ config/
 │  ├─ Mapping.xlsx                         # [항목명, 서브번호, 값, 점수]
 │  └─ QuestionMap.xlsx                     # [항목명, 키워드들(쉼표구분), 서브번호]
 ```
 
+---
 
 ## 입력 요구사항 (Input)
 
@@ -28,15 +30,13 @@ Score_Conversion/
 * **열쌍 구조**: `(택1) 질문 열` **바로 오른쪽**이 해당 `… 평가 결과` 열
 * **파트 구조**: `평가항목` 열에 `part0, part1, …` (동일 번호는 **3행 묶음**: 서브 1·2·3)
 
-> 질문 셀 공란 행은 해당 서브문항이 **존재하지 않을 수 있음** → STRICT 모드에서 **스킵**됩니다.
+> 질문 셀 공란 행은 그 서브문항이 **존재하지 않을 수 있음** → STRICT 모드에서 **스킵**됩니다.
 
 ---
 
 ## 설정 파일 (Config)
 
-### 1) `config/Mapping.xlsx`
-
-시트 이름: **`Mapping`**
+### 1) `config/Mapping.xlsx` — 시트명 **`Mapping`**
 
 | 컬럼      | 설명                                            |
 | ------- | --------------------------------------------- |
@@ -58,9 +58,7 @@ Score_Conversion/
 ...
 ```
 
-### 2) `config/QuestionMap.xlsx`
-
-시트 이름: **`QuestionMap`**
+### 2) `config/QuestionMap.xlsx` — 시트명 **`QuestionMap`**
 
 | 컬럼            | 설명                                  |
 | ------------- | ----------------------------------- |
@@ -85,7 +83,7 @@ Score_Conversion/
 
 ---
 
-## 사용 방법 (How to Run)
+## 사용 방법 — 점수 변환 (How to Run Conversion)
 
 1. 원본 파일 `데이터 라벨링_remain_{연주자명}.xlsx`를 **백업**합니다.
 2. 원본 파일을 열고 **Alt+F11 → 삽입 > 모듈**.
@@ -95,14 +93,34 @@ Score_Conversion/
 6. 매크로 실행: **`Convert_SelectedRange_Overwrite_STRICT`**.
 7. 생성된 **`변환결과`** 시트에서 성공/실패/공백 요약 및 **실패 상세 로그** 확인.
 
----
-
-## 동작 요약 (Behavior)
+**동작 요약**
 
 * 기존 `… 평가 결과` **셀을 직접 정수로 치환**(새 점수 열 **생성 없음**)
 * **STRICT 모드**: 같은 행의 질문이 비면 **스킵**(값 기반 보정도 시도하지 않음)
 * **합쳐진 질문 셀**을 위로 따라가 읽는 기능은 **옵션**(기본 비활성)
 * 실패 셀은 **노란색 하이라이트** + `변환결과` 시트에 로그
+
+---
+
+## 사용 방법 — 데이터 사전 점검 (How to Run Validation)
+
+변환 전에 데이터 품질을 확인하려면 **검증 매크로**를 실행하세요.
+
+1. `vba/CheckFieldsByFill.bas`를 모듈로 추가.
+2. 점검할 범위를 **선택**(추천: C3부터 마지막 열/행까지). 선택하지 않으면 **UsedRange 전체** 점검.
+3. 매크로 실행: **`CheckFieldsByFill`**.
+4. 결과는 새 시트 \*\*`Validation_Errors`\*\*로 요약됩니다.
+
+**검증 규칙**
+
+* **채움(배경색) 있는 셀**에 값이 있으면 오류: “Filled cell must be EMPTY”
+* **채움 없는 셀**이 빈 값이면 오류: “No-fill cell must HAVE value” (연분홍 색상 표시)
+* \*\*데이터 유효성(목록)\*\*이 걸린 셀에서 **리스트 밖 값**이면 오류(연노랑 표시) + 허용 값 프리뷰
+* 각 오류 셀은 **빨간 테두리**로 표시되며, 상세는 `Validation_Errors` 시트의 표로 확인
+
+**안전성**
+
+* 본 검증 매크로는 **값을 수정하지 않고** 색상/테두리/리포트 시트만 추가합니다.
 
 ---
 
@@ -132,5 +150,6 @@ VALUE_BASED_SUB_FALLBACK            = True   # 값이 단일 서브에만 있을
 ## 권장 워크플로우
 
 1. `Evaluator_Raw_Data/`의 **원본 보존**
-2. 복사본에서 변환 실행 → `변환결과` 검수
-3. 점수화 결과를 별도 디렉터리에 보관(예: `Evaluator_Scored_Data/데이터 라벨링_scored_{연주자명}.xlsx`)
+2. **검증(Validation)** 실행 → 오류 정정
+3. **점수 변환(Conversion)** 실행 → `변환결과` 검수
+4. 점수화 결과를 별도 디렉터리에 보관(예: `Evaluator_Scored_Data/데이터 라벨링_scored_{연주자명}.xlsx`)

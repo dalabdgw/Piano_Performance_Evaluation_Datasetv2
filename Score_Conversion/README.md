@@ -19,8 +19,8 @@ Score_Conversion/
 │  ├─ Mapping.xlsx                         # [항목명, 서브번호, 값, 점수]
 │  └─ QuestionMap.xlsx                     # [항목명, 키워드들(쉼표구분), 서브번호]
 ├─ result/
-│  ├─ Mapping.xlsx                         # 점수 변환된 평가 파일
-│  └─ . 
+│  ├─ 데이터 라벨링_연주자_toNumber.xlsx     # 점수 변환된 평가 파일
+│  └─ ... 
 ├─ StringToNumber.mp4                      # 점수 변환 과정 영상
 ```
 

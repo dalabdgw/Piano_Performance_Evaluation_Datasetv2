@@ -1,5 +1,5 @@
-[![English](https://img.shields.io/badge/Language-English-red)](README.en.md)
-[![한국어](https://img.shields.io/badge/Language-Korean-blue)](README.md)
+[![English](https://img.shields.io/badge/Language-English-red)](README.md)
+[![한국어](https://img.shields.io/badge/Language-Korean-blue)](README.ko.md)
 # Piano_Performance_Evaluation_Datasetv2
 
 A repository of **raw evaluator data** for piano performance assessment.

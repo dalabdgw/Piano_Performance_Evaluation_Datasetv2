@@ -1,4 +1,5 @@
-**한국어** | [English](README.en.md)
+[![한국어](https://img.shields.io/badge/Language-Korean-blue)](README.md)
+[![English](https://img.shields.io/badge/Language-English-red)](README.en.md)
 # Piano_Performance_Evaluation_Datasetv2
 
 피아노 연주 **평가자 원본 데이터(raw)** 저장소.
